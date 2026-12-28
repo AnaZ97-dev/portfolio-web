@@ -32,4 +32,8 @@ HTML, Tailwind CSS (via CDN), and GSAP. Designed beforehand in Figma.
 ## Running Locally
 Open `index.html` in your browser (or use Live Server to test switching between `index.html` and `en/index.html`).
 
-<img width="541" height="1316" alt="portfolio-web_index html" src="https://github.com/user-attachments/assets/cd03e1f7-ec9c-4a19-b759-30809e525088" />
+<img width="543" height="1679" alt="_C__Proyectos_portfolio-web_en_index html" src="https://github.com/user-attachments/assets/17ccce6c-be28-475c-a7e2-6684494dca6e" />
+
+-----------------------------------------------------------------------------------------------
+
+<img width="543" height="1693" alt="_C__Proyectos_portfolio-web_index html" src="https://github.com/user-attachments/assets/c948d005-ff02-44cf-8d72-2e034c690855" />
