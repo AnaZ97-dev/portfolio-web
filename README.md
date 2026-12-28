@@ -1,25 +1,35 @@
 # Portfolio de Ana Zafra
-Portfolio web de una estudiante de DAW, con tema de mar y navegación.
+Portfolio web de una estudiante de DAW, con tema de mar y navegación. Disponible en español (`index.html`) e inglés (`en/index.html`).
 
 **Demo:** https://anaz97-dev.github.io/portfolio-web/
 
 ## Tecnologías
 HTML, Tailwind CSS (por CDN) y GSAP. Diseñado antes en Figma.
 
+## Estructura principal
+- `index.html`: versión en español.
+- `en/index.html`: versión en inglés.
+- `img/`: decoraciones, iconos y capturas de proyectos.
+
 ## Cómo verlo en local
-Abre `index.html` en el navegador.
+Abre `index.html` en el navegador (o usa Live Server para comprobar la navegación entre `index.html` y `en/index.html` sin rutas rotas).
 
 -----------------------------------------------------------------------------------------------
 
 # Ana Zafra's Portfolio
-Web portfolio for a Web Application Development (DAW) student, featuring a sea and navigation theme.
+Web portfolio for a Web Application Development (DAW) student, featuring a sea and navigation theme. Available in Spanish (`index.html`) and English (`en/index.html`).
 
 **Demo:** https://anaz97-dev.github.io/portfolio-web/
 
 ## Tech Stack
 HTML, Tailwind CSS (via CDN), and GSAP. Designed beforehand in Figma.
 
+## Main Structure
+- `index.html`: Spanish version.
+- `en/index.html`: English version.
+- `img/`: decorations, icons, and project screenshots.
+
 ## Running Locally
-Open `index.html` in your browser.
+Open `index.html` in your browser (or use Live Server to test switching between `index.html` and `en/index.html`).
 
 <img width="541" height="1316" alt="portfolio-web_index html" src="https://github.com/user-attachments/assets/cd03e1f7-ec9c-4a19-b759-30809e525088" />
