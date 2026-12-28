@@ -1,0 +1,390 @@
+<!DOCTYPE html>
+<html lang="en" class="motion-safe:scroll-smooth">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ana Zafra | Junior web developer</title>
+  <meta name="description" content="Portfolio of Ana Zafra, a web development student in Fuengirola, Spain, looking for an internship or a first job in web development.">
+  <link rel="canonical" href="https://anaz97-dev.github.io/portfolio-web/en/">
+
+  <!-- Language versions of this page -->
+  <link rel="alternate" hreflang="es" href="https://anaz97-dev.github.io/portfolio-web/">
+  <link rel="alternate" hreflang="en" href="https://anaz97-dev.github.io/portfolio-web/en/">
+  <link rel="alternate" hreflang="x-default" href="https://anaz97-dev.github.io/portfolio-web/">
+
+  <!-- Link preview when the page is shared (LinkedIn, WhatsApp, etc.) -->
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="en_US">
+  <meta property="og:title" content="Ana Zafra | Junior web developer">
+  <meta property="og:description" content="Portfolio of Ana Zafra, a web development student in Fuengirola, Spain, looking for an internship or a first job in web development.">
+  <meta property="og:url" content="https://anaz97-dev.github.io/portfolio-web/en/">
+  <meta property="og:image" content="https://anaz97-dev.github.io/portfolio-web/img/og-portfolio.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Cover of Ana Zafra's portfolio: title, sailboat and wave on a mint background">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0F766E">
+  <link rel="icon" href="../img/decoracion/velero.svg" type="image/svg+xml">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind must load first (it styles the page); GSAP loads with "defer" so it does not block rendering -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = { theme: { extend: { fontFamily: { sans: ['Inter', 'sans-serif'] } } } }
+  </script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <style>
+    /* Rope divider: diagonal stripes in two shades of teal */
+    .rope {
+      background: repeating-linear-gradient(135deg, #5EEAD4 0 6px, #0D9488 6px 12px);
+    }
+
+    /* Technology logos: some SVG files have a lot of empty space around them.
+       Each logo sets --zoom inline. Raise it if the logo looks small, lower it if it looks big. */
+    .tech-logo {
+      transform: scale(var(--zoom, 1));
+    }
+
+    /* Category icons next to the Technologies card titles.
+       --dy moves the icon down (positive) or up (negative) to line it up with the text. */
+    .category-icon {
+      transform: translateY(var(--dy, 0px)) scale(var(--zoom, 1));
+    }
+
+    /* POSITION OF THE BOAT CIRCLE (desktop only).
+       Bigger number = lower. Each 10px is exactly 10px on screen. */
+    @media (min-width: 768px) {
+      .boat-circle {
+        transform: translateY(128px);
+      }
+    }
+
+    /* HEIGHT OF THE BOAT INSIDE THE CIRCLE (desktop only).
+       Negative = up, positive = down. Moves only the boat, not the circle. */
+    @media (min-width: 768px) {
+      .boat-offset {
+        transform: translateY(-20px);
+      }
+    }
+  </style>
+</head>
+
+<body class="bg-teal-50 font-sans text-slate-900">
+
+  <!-- Skip link: lets keyboard and screen reader users jump straight to the content -->
+  <a href="#content" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-white focus:px-4 focus:py-2 focus:text-teal-700">Skip to content</a>
+
+  <!-- ================= HEADER ================= -->
+  <header class="relative bg-teal-700 text-white">
+    <div class="mx-auto flex min-h-20 max-w-[1440px] items-center justify-between px-6 md:px-20">
+
+      <a href="#home" class="flex items-center gap-3 rounded focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white focus-visible:ring-offset-2 focus-visible:ring-offset-teal-700">
+        <!-- brightness-0 + invert turns the teal boat white so it shows on the teal header -->
+        <img src="../img/decoracion/velero.svg" alt="" width="32" height="32" class="h-8 w-8 brightness-0 invert">
+        <span class="text-xl font-bold">Ana Zafra</span>
+      </a>
+
+      <!-- Desktop menu -->
+      <nav aria-label="Main" class="hidden lg:block">
+        <ul class="flex items-center gap-8 font-medium">
+          <li><a href="#home" class="rounded underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Home</a></li>
+          <li><a href="#about" class="rounded underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">About me</a></li>
+          <li><a href="#projects" class="rounded underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Projects</a></li>
+          <li><a href="#technologies" class="rounded underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Technologies</a></li>
+          <li><a href="#contact" class="rounded underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Contact</a></li>
+          <!-- Language switch: lang="es" tells screen readers to read the word in Spanish -->
+          <li><a href="../index.html" hreflang="es" lang="es" class="rounded border border-white/70 px-3 py-1 hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white">Español</a></li>
+        </ul>
+      </nav>
+
+      <!-- Mobile menu: <details> works without JavaScript and is accessible -->
+      <details id="mobile-menu" class="lg:hidden">
+        <summary class="flex cursor-pointer list-none items-center gap-2 rounded px-3 py-2 font-medium focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white [&::-webkit-details-marker]:hidden"><svg class="h-6 w-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h16" /></svg>Menu</summary>
+        <nav aria-label="Main (mobile)" class="absolute right-6 z-30 mt-3 w-56 rounded-xl bg-white p-2 text-slate-900 shadow-lg">
+          <ul>
+            <li><a href="#home" class="block rounded-lg px-4 py-3 hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700">Home</a></li>
+            <li><a href="#about" class="block rounded-lg px-4 py-3 hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700">About me</a></li>
+            <li><a href="#projects" class="block rounded-lg px-4 py-3 hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700">Projects</a></li>
+            <li><a href="#technologies" class="block rounded-lg px-4 py-3 hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700">Technologies</a></li>
+            <li><a href="#contact" class="block rounded-lg px-4 py-3 hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700">Contact</a></li>
+            <li><a href="../index.html" hreflang="es" lang="es" class="block rounded-lg px-4 py-3 hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700">Español</a></li>
+          </ul>
+        </nav>
+      </details>
+    </div>
+  </header>
+
+  <main id="content">
+
+    <!-- ================= HOME ================= -->
+    <section id="home" aria-labelledby="title-home" class="relative overflow-hidden bg-teal-50 pb-28 pt-12 md:pb-36 md:pt-16">
+      <div class="mx-auto grid max-w-[1440px] items-center gap-10 px-6 md:grid-cols-[1.4fr_1fr] md:items-end md:px-20">
+
+        <div class="hero-text">
+          <h1 id="title-home" class="mb-4 text-4xl font-bold leading-tight text-slate-900 sm:text-5xl lg:text-[56px]">Hi, I'm Ana Zafra</h1>
+          <p class="mb-6 font-medium text-teal-700">Sailing through code and data</p>
+          <p class="mb-10 max-w-md text-lg text-slate-600">I'm studying Web Application Development (DAW), a vocational degree, in Fuengirola, Spain. I'm interested in full-stack development and clean interfaces, and I'm looking for an internship or a first job where I can keep learning.</p>
+
+          <div class="flex flex-wrap gap-4 sm:gap-8">
+            <a href="#projects" class="inline-flex items-center rounded-xl bg-teal-700 px-8 py-4 font-medium text-white hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2">View projects</a>
+            <a href="#contact" class="inline-flex items-center rounded-xl border-2 border-teal-700 px-8 py-4 font-medium text-teal-700 hover:bg-teal-100 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2">Contact</a>
+          </div>
+        </div>
+
+        <!-- Boat inside the circle (only on medium and large screens) -->
+        <div class="boat-circle hidden justify-center md:flex">
+          <div class="flex h-72 w-72 items-end justify-center overflow-hidden rounded-full bg-teal-100 lg:h-80 lg:w-80">
+            <div class="boat-offset">
+              <img src="../img/decoracion/velero.svg" alt="" width="224" height="224" class="boat-float h-52 w-52 object-contain lg:h-56 lg:w-56">
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wave leading into the About section -->
+      <svg class="pointer-events-none absolute inset-x-0 bottom-0 h-20 w-full text-teal-100 md:h-28" viewBox="0 0 1440 120" preserveAspectRatio="none" fill="currentColor" aria-hidden="true"><path d="M0,64 C320,120 720,0 1440,64 L1440,120 L0,120 Z" /></svg>
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+    <section id="about" aria-labelledby="title-about" class="bg-teal-100 pb-16 pt-8 md:pb-24 md:pt-12">
+      <div class="mx-auto grid max-w-[1440px] items-center gap-8 px-6 md:grid-cols-[1.4fr_1fr] md:gap-10 md:px-20">
+        <div>
+          <h2 id="title-about" class="mb-4 text-3xl font-bold text-slate-900 md:mb-6 md:text-4xl">About me</h2>
+          <p class="max-w-xl text-justify text-lg text-slate-700 hyphens-auto">I come from eight years working in education and with international clients, where I developed communication, organization and teamwork skills, as well as B2 English. I'm now sure my future is in web development.</p>
+        </div>
+
+        <ul class="flex flex-wrap justify-center gap-3 md:flex-col md:items-center md:gap-4">
+          <li class="rounded-full bg-white px-6 py-3 font-medium text-teal-700 shadow-sm">8 years in education</li>
+          <li class="rounded-full bg-white px-6 py-3 font-medium text-teal-700 shadow-sm">English B2</li>
+          <li class="rounded-full bg-white px-6 py-3 font-medium text-teal-700 shadow-sm">International clients</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ================= PROJECTS ================= -->
+    <section id="projects" aria-labelledby="title-projects" class="bg-teal-50 pb-12 pt-16 md:pb-16 md:pt-24">
+      <div class="mx-auto max-w-[1440px] px-6 md:px-20">
+        <h2 id="title-projects" class="mb-8 text-3xl font-bold text-slate-900 md:mb-12 md:text-4xl">Projects</h2>
+
+        <div class="grid gap-8 md:grid-cols-2">
+
+          <!-- Card 1: Hospital website -->
+          <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-md">
+            <img src="../img/proyectos/hospital.webp" alt="Screenshot of the HAR Roquetas hospital website showing the header, the main image and the services" width="1280" height="720" loading="lazy" decoding="async" class="aspect-video w-full bg-white object-contain">
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="mb-3 text-xl font-bold">Hospital Website</h3>
+              <ul class="mb-4 flex flex-wrap gap-2" aria-label="Technologies">
+                <li class="rounded-full bg-teal-100 px-3 py-1 text-sm text-teal-800">HTML</li>
+                <li class="rounded-full bg-teal-100 px-3 py-1 text-sm text-teal-800">CSS</li>
+                <li class="rounded-full bg-teal-100 px-3 py-1 text-sm text-teal-800">JavaScript</li>
+              </ul>
+              <p class="mb-6 text-sm text-slate-600">Complete landing page built with HTML, CSS and DOM manipulation with JavaScript.</p>
+              <div class="mt-auto flex flex-wrap gap-4">
+                <a href="https://github.com/AnaZ97-dev/web-har-roquetas" target="_blank" rel="noopener noreferrer" aria-label="View Hospital Website code on GitHub (opens in a new tab)" class="inline-flex items-center rounded-xl bg-teal-700 px-5 py-3 text-sm font-medium text-white hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2">View code</a>
+                <a href="https://anaz97-dev.github.io/web-har-roquetas/" target="_blank" rel="noopener noreferrer" aria-label="View Hospital Website demo (opens in a new tab)" class="inline-flex items-center rounded-xl border-2 border-teal-700 px-5 py-3 text-sm font-medium text-teal-700 hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2">View demo</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 2: Minesweeper -->
+          <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-md">
+            <img src="../img/proyectos/buscaminas.webp" alt="Screenshot of the Minesweeper game: a 5 by 5 board with mines and the victory message" width="1280" height="720" loading="lazy" decoding="async" class="aspect-video w-full bg-slate-800 object-contain">
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="mb-3 text-xl font-bold">Minesweeper</h3>
+              <ul class="mb-4 flex flex-wrap gap-2" aria-label="Technologies">
+                <li class="rounded-full bg-teal-100 px-3 py-1 text-sm text-teal-800">Java</li>
+                <li class="rounded-full bg-teal-100 px-3 py-1 text-sm text-teal-800">CSS</li>
+                <li class="rounded-full bg-teal-100 px-3 py-1 text-sm text-teal-800">JavaFX</li>
+              </ul>
+              <p class="mb-6 text-sm text-slate-600">Complete game with a graphical interface and CSS styling.</p>
+              <div class="mt-auto flex flex-wrap gap-4">
+                <a href="https://github.com/AnaZ97-dev/java-buscaminas-javafx" target="_blank" rel="noopener noreferrer" aria-label="View Minesweeper code on GitHub (opens in a new tab)" class="inline-flex items-center rounded-xl bg-teal-700 px-5 py-3 text-sm font-medium text-white hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2">View code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 3: Battleship (background matches the console color, #2b2b2b) -->
+          <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-md">
+            <img src="../img/proyectos/hundir-flota.webp" alt="Screenshot of the Battleship game in the console: a board with shots marked as hit and miss" width="1280" height="720" loading="lazy" decoding="async" class="aspect-video w-full bg-[#2b2b2b] object-contain">
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="mb-3 text-xl font-bold">Battleship</h3>
+              <ul class="mb-4 flex flex-wrap gap-2" aria-label="Technologies">
+                <li class="rounded-full bg-teal-100 px-3 py-1 text-sm text-teal-800">Java</li>
+                <li class="rounded-full bg-teal-100 px-3 py-1 text-sm text-teal-800">2D arrays</li>
+              </ul>
+              <p class="mb-6 text-sm text-slate-600">Logic game with a 10×10 board and four difficulty levels, including a custom one.</p>
+              <div class="mt-auto flex flex-wrap gap-4">
+                <a href="https://github.com/AnaZ97-dev/hundir-la-flota-java" target="_blank" rel="noopener noreferrer" aria-label="View Battleship code on GitHub (opens in a new tab)" class="inline-flex items-center rounded-xl bg-teal-700 px-5 py-3 text-sm font-medium text-white hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2">View code</a>
+              </div>
+            </div>
+          </article>
+
+          <!-- Card 4: JDBC and H2 (background matches the console color, #2b2b2b) -->
+          <article class="flex flex-col overflow-hidden rounded-2xl bg-white shadow-md">
+            <img src="../img/proyectos/jdbc.webp" alt="Screenshot of the console showing the application menu and the list of the highest peaks in the world" width="1280" height="720" loading="lazy" decoding="async" class="aspect-video w-full bg-[#2b2b2b] object-contain">
+            <div class="flex flex-1 flex-col p-6">
+              <h3 class="mb-3 text-xl font-bold">Data access with JDBC and H2</h3>
+              <ul class="mb-4 flex flex-wrap gap-2" aria-label="Technologies">
+                <li class="rounded-full bg-teal-100 px-3 py-1 text-sm text-teal-800">Java</li>
+                <li class="rounded-full bg-teal-100 px-3 py-1 text-sm text-teal-800">H2</li>
+                <li class="rounded-full bg-teal-100 px-3 py-1 text-sm text-teal-800">JDBC</li>
+              </ul>
+              <p class="mb-6 text-sm text-slate-600">Java application that connects to an H2 database and performs CRUD operations.</p>
+              <div class="mt-auto flex flex-wrap gap-4">
+                <a href="https://github.com/AnaZ97-dev/java-jdbc-h2-alpinistas" target="_blank" rel="noopener noreferrer" aria-label="View Data access with JDBC and H2 code on GitHub (opens in a new tab)" class="inline-flex items-center rounded-xl bg-teal-700 px-5 py-3 text-sm font-medium text-white hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2">View code</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= DIVIDER: ROPE AND SHIP'S WHEEL ================= -->
+    <div id="divider" class="bg-teal-50 py-4" aria-hidden="true">
+      <div class="mx-auto flex max-w-[1440px] items-center gap-4 px-6 md:gap-6 md:px-20">
+        <div class="rope h-2.5 flex-1 rounded-full"></div>
+        <span class="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-teal-100">
+          <img src="../img/decoracion/timon.svg" alt="" width="32" height="32" class="wheel-spin h-8 w-8">
+        </span>
+        <div class="rope h-2.5 flex-1 rounded-full"></div>
+      </div>
+    </div>
+
+    <!-- ================= TECHNOLOGIES ================= -->
+    <section id="technologies" aria-labelledby="title-technologies" class="bg-teal-50 pb-12 pt-12 md:pb-16 md:pt-16">
+      <div class="mx-auto max-w-[1440px] px-6 md:px-20">
+        <h2 id="title-technologies" class="mb-8 text-3xl font-bold text-slate-900 md:mb-12 md:text-4xl">Technologies</h2>
+
+        <div class="grid gap-8 md:grid-cols-2">
+
+          <!-- Frontend -->
+          <div class="rounded-2xl bg-white p-6 shadow-md">
+            <h3 class="mb-6 flex items-center gap-3 text-xl font-bold">Frontend<img src="../img/iconos/monitor.svg" alt="" width="24" height="24" style="--dy:0px" class="category-icon h-6 w-6"></h3>
+            <ul class="grid grid-cols-3 gap-4 text-center text-sm text-slate-700 sm:grid-cols-6">
+              <li><img src="../img/iconos/html5.svg" alt="" width="40" height="40" style="--zoom:1.4" class="tech-logo mx-auto mb-2 h-10 w-10">HTML5</li>
+              <li><img src="../img/iconos/css3.svg" alt="" width="40" height="40" style="--zoom:0.75" class="tech-logo mx-auto mb-2 h-10 w-10">CSS3</li>
+              <li><img src="../img/iconos/javascript.svg" alt="" width="40" height="40" style="--zoom:1.2" class="tech-logo mx-auto mb-2 h-10 w-10">JavaScript</li>
+              <li><img src="../img/iconos/tailwind.svg" alt="" width="40" height="40" style="--zoom:1.4" class="tech-logo mx-auto mb-2 h-10 w-10">Tailwind</li>
+              <li><img src="../img/iconos/figma.svg" alt="" width="40" height="40" style="--zoom:1.6" class="tech-logo mx-auto mb-2 h-10 w-10">Figma</li>
+              <li><img src="../img/iconos/gsap.svg" alt="" width="40" height="40" style="--zoom:1.2" class="tech-logo mx-auto mb-2 h-10 w-10">GSAP</li>
+            </ul>
+          </div>
+
+          <!-- Backend and programming -->
+          <div class="rounded-2xl bg-white p-6 shadow-md">
+            <h3 class="mb-6 flex items-center gap-3 text-xl font-bold">Backend and programming<img src="../img/iconos/consola.svg" alt="" width="24" height="24" style="--dy:0px" class="category-icon h-6 w-6"></h3>
+            <ul class="grid grid-cols-3 gap-4 text-center text-sm text-slate-700">
+              <li><img src="../img/iconos/java.svg" alt="" width="40" height="40" style="--zoom:2" class="tech-logo mx-auto mb-2 h-10 w-10">Java</li>
+              <li><img src="../img/iconos/php.svg" alt="" width="40" height="40" style="--zoom:1.7" class="tech-logo mx-auto mb-2 h-10 w-10">PHP<span class="block text-xs text-slate-600">beginner</span></li>
+              <li><img src="../img/iconos/python.svg" alt="" width="40" height="40" style="--zoom:1.7" class="tech-logo mx-auto mb-2 h-10 w-10">Python<span class="block text-xs text-slate-600">beginner</span></li>
+            </ul>
+          </div>
+
+          <!-- Databases -->
+          <div class="rounded-2xl bg-white p-6 shadow-md">
+            <h3 class="mb-6 flex items-center gap-3 text-xl font-bold">Databases<img src="../img/iconos/basedatos.svg" alt="" width="24" height="24" style="--dy:3px" class="category-icon h-6 w-6"></h3>
+            <ul class="grid grid-cols-3 gap-4 text-center text-sm text-slate-700">
+              <li><img src="../img/iconos/mysql.svg" alt="" width="40" height="40" style="--zoom:1" class="tech-logo mx-auto mb-2 h-10 w-10">MySQL</li>
+              <li><img src="../img/iconos/oracle.svg" alt="" width="40" height="40" style="--zoom:1" class="tech-logo mx-auto mb-2 h-10 w-10">Oracle</li>
+              <li><img src="../img/iconos/mongodb.svg" alt="" width="40" height="40" style="--zoom:1.8" class="tech-logo mx-auto mb-2 h-10 w-10">MongoDB</li>
+            </ul>
+          </div>
+
+          <!-- Deployment and tools -->
+          <div class="rounded-2xl bg-white p-6 shadow-md">
+            <h3 class="mb-6 flex items-center gap-3 text-xl font-bold">Deployment and tools<img src="../img/iconos/despliegue.svg" alt="" width="24" height="24" style="--dy:3px" class="category-icon h-6 w-6"></h3>
+            <ul class="grid grid-cols-3 gap-4 text-center text-sm text-slate-700">
+              <li><img src="../img/iconos/docker.svg" alt="" width="40" height="40" style="--zoom:1.7" class="tech-logo mx-auto mb-2 h-10 w-10">Docker</li>
+              <li><img src="../img/iconos/git.svg" alt="" width="40" height="40" style="--zoom:1.7" class="tech-logo mx-auto mb-2 h-10 w-10">Git</li>
+              <li><img src="../img/iconos/github.svg" alt="" width="40" height="40" style="--zoom:1.7" class="tech-logo mx-auto mb-2 h-10 w-10">GitHub</li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+    <section id="contact" aria-labelledby="title-contact" class="relative overflow-hidden bg-teal-100 pb-8 pt-24 md:pb-12 md:pt-28">
+      <!-- Top wave: same color as the previous section -->
+      <svg class="pointer-events-none absolute inset-x-0 top-0 h-16 w-full text-teal-50 md:h-24" viewBox="0 0 1440 120" preserveAspectRatio="none" fill="currentColor" aria-hidden="true"><path d="M0,64 C320,120 720,0 1440,64 L1440,0 L0,0 Z" /></svg>
+
+      <div class="relative mx-auto max-w-[1440px] px-6 md:px-20">
+        <h2 id="title-contact" class="mb-4 flex items-center gap-3 text-3xl font-bold text-slate-900 md:text-4xl"><img src="../img/decoracion/timon.svg" alt="" width="36" height="36" class="h-9 w-9">Contact</h2>
+        <p class="mb-8 max-w-xl text-lg text-slate-700 md:mb-10">Let's talk! I'm looking for an internship or a first job in web development.</p>
+
+        <div class="flex flex-col gap-4 sm:flex-row sm:flex-wrap sm:gap-8">
+
+          <a href="mailto:anazafravallejo@gmail.com" class="inline-flex items-center justify-center gap-3 rounded-xl border-2 border-teal-700 bg-teal-700 px-8 py-4 font-medium text-white hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 sm:w-64"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" /></svg>Email</a>
+
+          <a href="https://www.linkedin.com/in/ana-zafra-492907390" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 rounded-xl border-2 border-teal-700 px-8 py-4 font-medium text-teal-700 hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 sm:w-64"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.1c.5-.9 1.7-1.9 3.5-1.9 3.7 0 4.4 2.4 4.4 5.6V21h-4v-5.9c0-1.4 0-3.2-2-3.2s-2.3 1.5-2.3 3.1V21H9z" /></svg>LinkedIn<span class="sr-only">(opens in a new tab)</span></a>
+
+          <a href="https://github.com/AnaZ97-dev" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-3 rounded-xl border-2 border-teal-700 px-8 py-4 font-medium text-teal-700 hover:bg-teal-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-teal-700 focus-visible:ring-offset-2 sm:w-64"><svg class="h-6 w-6" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.53 2.34 1.09 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.56-1.11-4.56-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85V21c0 .26.18.58.69.48A10 10 0 0 0 12 2z" /></svg>GitHub<span class="sr-only">(opens in a new tab)</span></a>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="bg-teal-100 pb-10 text-center text-sm text-slate-700">
+    <p>© 2026 Ana Zafra</p>
+  </footer>
+
+  <script>
+    // Close the mobile menu when a section link is chosen
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenu.querySelectorAll('a').forEach(function (link) {
+      link.addEventListener('click', function () { mobileMenu.removeAttribute('open'); });
+    });
+
+    // GSAP loads with "defer", so it is ready by the time DOMContentLoaded fires
+    document.addEventListener('DOMContentLoaded', function () {
+      gsap.registerPlugin(ScrollTrigger);
+      const mm = gsap.matchMedia();
+
+      // Animations run only if the visitor has not asked for reduced motion
+      mm.add('(prefers-reduced-motion: no-preference)', () => {
+        // 1. Hero entrance
+        gsap.from('.hero-text > *', { y: 24, opacity: 0, duration: 0.7, ease: 'power2.out', stagger: 0.12 });
+        gsap.from('.boat-circle > div', { scale: 0.85, opacity: 0, duration: 0.9, ease: 'power2.out', delay: 0.2 });
+
+        // 2. The boat rocks on the wave
+        gsap.to('.boat-float', { rotation: 3, y: 6, duration: 2.4, ease: 'sine.inOut', yoyo: true, repeat: -1, transformOrigin: '50% 90%' });
+
+        // 3. Cards fade in as they scroll into view
+        const cards = gsap.utils.toArray('#projects article, #technologies .grid > div');
+        gsap.set(cards, { opacity: 0, y: 32 });
+        ScrollTrigger.batch(cards, {
+          start: 'top 90%',
+          once: true,
+          onEnter: (els) => gsap.to(els, { opacity: 1, y: 0, duration: 0.6, ease: 'power2.out', stagger: 0.12 })
+        });
+
+        // 4. The rope draws itself from the sides to the center
+        gsap.set('#divider .rope:first-child', { transformOrigin: 'left center' });
+        gsap.set('#divider .rope:last-child', { transformOrigin: 'right center' });
+        gsap.from('#divider .rope', {
+          scaleX: 0, duration: 1, ease: 'power2.out',
+          scrollTrigger: { trigger: '#divider', start: 'top 85%', once: true }
+        });
+
+        // 5. The ship's wheel spins as you scroll
+        gsap.to('.wheel-spin', {
+          rotation: 360, ease: 'none',
+          scrollTrigger: { trigger: '#divider', start: 'top bottom', end: 'bottom top', scrub: 0.6 }
+        });
+      });
+    });
+  </script>
+
+</body>
+
+</html>
