@@ -14,6 +14,8 @@ HTML, Tailwind CSS (por CDN) y GSAP. Diseñado antes en Figma.
 ## Cómo verlo en local
 Abre `index.html` en el navegador (o usa Live Server para comprobar la navegación entre `index.html` y `en/index.html` sin rutas rotas).
 
+<img width="543" height="1693" alt="_C__Proyectos_portfolio-web_index html" src="https://github.com/user-attachments/assets/c948d005-ff02-44cf-8d72-2e034c690855" />
+
 -----------------------------------------------------------------------------------------------
 
 # Ana Zafra's Portfolio
@@ -33,7 +35,3 @@ HTML, Tailwind CSS (via CDN), and GSAP. Designed beforehand in Figma.
 Open `index.html` in your browser (or use Live Server to test switching between `index.html` and `en/index.html`).
 
 <img width="543" height="1679" alt="_C__Proyectos_portfolio-web_en_index html" src="https://github.com/user-attachments/assets/17ccce6c-be28-475c-a7e2-6684494dca6e" />
-
------------------------------------------------------------------------------------------------
-
-<img width="543" height="1693" alt="_C__Proyectos_portfolio-web_index html" src="https://github.com/user-attachments/assets/c948d005-ff02-44cf-8d72-2e034c690855" />
